@@ -56,21 +56,26 @@ export default function EmployeeList() {
     keepPreviousData: true,
   });
 
+  function invalidateAll() {
+    qc.invalidateQueries({ queryKey: ['employees'] });
+    qc.invalidateQueries({ queryKey: ['insights'] });
+  }
+
   const createMutation = useMutation({
     mutationFn: employeesApi.create,
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['employees'] }); setModal(null); },
+    onSuccess: () => { invalidateAll(); setModal(null); },
     onError:   (err) => setApiError(err.response?.data?.errors?.join(', ') || 'Failed to save'),
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => employeesApi.update(id, data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['employees'] }); setModal(null); },
+    onSuccess: () => { invalidateAll(); setModal(null); },
     onError:   (err) => setApiError(err.response?.data?.errors?.join(', ') || 'Failed to save'),
   });
 
   const deleteMutation = useMutation({
     mutationFn: employeesApi.remove,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['employees'] }),
+    onSuccess: () => invalidateAll(),
   });
 
   function openEdit(employee) {
