@@ -250,8 +250,8 @@ GEM
       rspec-support (~> 3.13)
     rspec-support (3.13.7)
     securerandom (0.4.1)
-    shoulda-matchers (6.5.0)
-      activesupport (>= 5.2.0)
+    shoulda-matchers (7.0.1)
+      activesupport (>= 7.1)
     sprockets (4.2.2)
       concurrent-ruby (~> 1.0)
       logger
@@ -307,7 +307,7 @@ DEPENDENCIES
   rack-cors
   rails (~> 7.2.3, >= 7.2.3.1)
   rspec-rails (~> 6.1)
-  shoulda-matchers (~> 6.0)
+  shoulda-matchers (~> 7.0)
   sprockets-rails
   sqlite3 (~> 1.7)
   tzinfo-data
