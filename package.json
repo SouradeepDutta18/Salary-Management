@@ -8,10 +8,10 @@
   },
   "scripts": {
     "build": "npm run build:js && npm run build:css",
-    "build:js": "esbuild app/javascript/application.jsx --bundle --outdir=public/assets --loader:.jsx=jsx --minify",
+    "build:js": "esbuild app/javascript/application.jsx --bundle --outdir=public/assets --loader:.jsx=jsx --jsx=automatic --minify",
     "build:css": "npx @tailwindcss/cli -i app/javascript/styles/app.css -o public/assets/application.css --minify",
     "watch": "concurrently \"npm run watch:js\" \"npm run watch:css\"",
-    "watch:js": "esbuild app/javascript/application.jsx --bundle --outdir=public/assets --loader:.jsx=jsx --watch",
+    "watch:js": "esbuild app/javascript/application.jsx --bundle --outdir=public/assets --loader:.jsx=jsx --jsx=automatic --watch",
     "watch:css": "npx @tailwindcss/cli -i app/javascript/styles/app.css -o public/assets/application.css --watch"
   },
   "keywords": [],
