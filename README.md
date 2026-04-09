@@ -1,24 +1,66 @@
-# README
+# Salary Management Tool
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+An HR dashboard for managing 10,000 employees — built with Rails 7, React 19, and SQLite.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 3.3.5
+- Node 20+
+- Bundler
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+bundle install
+npm install
 
-* Database creation
+# Build frontend assets
+npm run build
 
-* Database initialization
+# Create DB, run migrations, seed 10k employees
+bin/rails db:setup db:seed
 
-* How to run the test suite
+# Start the server
+bin/rails server
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Open http://localhost:3000
 
-* Deployment instructions
+## Development
 
-* ...
+Watch mode (rebuilds JS/CSS on file changes):
+
+```bash
+npm run watch
+```
+
+## Testing
+
+```bash
+bundle exec rspec
+```
+
+## Features
+
+**Employees tab**
+- Paginated table (25 per page) of all employees
+- Filter by country, job title, or free-text search
+- Add / edit / delete via modal form
+
+**Salary Insights tab**
+- Min / max / average salary per country
+- Average salary per job title, filtered by country
+- Department headcount + salary breakdown
+- Top 10 earners
+- Country headcount bar chart
+
+## Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Backend | Rails 7.2 |
+| Database | SQLite (composite indexes on country+job_title) |
+| Frontend | React 19 + React Query v5 + React Router v6 |
+| Styling | Tailwind CSS v4 |
+| Bundler | esbuild |
+| Testing | RSpec + FactoryBot + Shoulda Matchers |
