@@ -50,11 +50,18 @@ RSpec.describe 'API::Employees', type: :request do
       expect(json['data'].all? { |e| e['job_title'] == 'Designer' }).to be true
     end
 
-    it 'supports search by name' do
-      create(:employee, first_name: 'Unique', last_name: 'Name')
+    it 'supports search by first name' do
+      create(:employee, first_name: 'Unique', last_name: 'Person')
       get '/api/employees?search=Unique', headers: { 'Accept' => 'application/json' }
       json = JSON.parse(response.body)
       expect(json['data'].any? { |e| e['first_name'] == 'Unique' }).to be true
+    end
+
+    it 'supports search by full name' do
+      create(:employee, first_name: 'Unique', last_name: 'Person')
+      get '/api/employees?search=Unique+Person', headers: { 'Accept' => 'application/json' }
+      json = JSON.parse(response.body)
+      expect(json['data'].any? { |e| e['full_name'] == 'Unique Person' }).to be true
     end
   end
 

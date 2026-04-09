@@ -67,7 +67,7 @@ module Api
       if params[:search].present?
         term = "%#{params[:search].downcase}%"
         scope = scope.where(
-          "LOWER(first_name) LIKE :t OR LOWER(last_name) LIKE :t OR LOWER(email) LIKE :t",
+          "LOWER(first_name || ' ' || last_name) LIKE :t OR LOWER(email) LIKE :t",
           t: term
         )
       end
