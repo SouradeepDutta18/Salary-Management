@@ -76,7 +76,7 @@ GEM
       tzinfo (~> 2.0, >= 2.0.5)
     base64 (0.3.0)
     benchmark (0.5.0)
-    bigdecimal (4.1.1)
+    bigdecimal (4.1.2)
     bindex (0.8.1)
     bootsnap (1.23.0)
       msgpack (~> 1.2)
@@ -250,8 +250,8 @@ GEM
       rspec-support (~> 3.13)
     rspec-support (3.13.7)
     securerandom (0.4.1)
-    shoulda-matchers (6.5.0)
-      activesupport (>= 5.2.0)
+    shoulda-matchers (8.0.1)
+      activesupport (>= 7.2)
     sprockets (4.2.2)
       concurrent-ruby (~> 1.0)
       logger
@@ -307,7 +307,7 @@ DEPENDENCIES
   rack-cors
   rails (~> 7.2.3, >= 7.2.3.1)
   rspec-rails (~> 6.1)
-  shoulda-matchers (~> 6.0)
+  shoulda-matchers (~> 8.0)
   sprockets-rails
   sqlite3 (~> 1.7)
   tzinfo-data
